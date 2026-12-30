@@ -24,7 +24,7 @@ preprocessor = ColumnTransformer(
 # 2. UNGANISHA ALGORITHIMU MBILI ZIWE MODEL MOJA YENYE AKILI
 estimators = [
     ('math_model', Ridge(alpha=1.0)),  # Inaelewa hesabu zinazokua bila limit
-    ('tree_model', RandomForestRegressor(n_estimators=50, random_state=42, n_jobs=-1)) # Inaelewa mazingira magumu
+    ('tree_model', RandomForestRegressor(n_estimators=20, max_depth=8, random_state=42, n_jobs=-1)) # Inaelewa mazingira magumu
 ]
 
 smart_model = Pipeline(steps=[
@@ -34,7 +34,7 @@ smart_model = Pipeline(steps=[
 
 print("Inafundisha Smart Hybrid Model...")
 smart_model.fit(X, y)
-joblib.dump(smart_model, 'fuel_model.pkl')
+joblib.dump(smart_model, 'fuel_model.pkl', compress=3)
 
 # 3. TEST PAPO HAPO KWA TANI 20 (NJE YA MIPAKA YA AWALI)
 test_kubwa = pd.DataFrame([{
