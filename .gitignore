@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 .~lock.*
+new_trips.csv
+retrain.log
